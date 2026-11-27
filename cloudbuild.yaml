@@ -27,6 +27,8 @@ substitutions:
 
 options:
   dynamicSubstitutions: true
+  # Required when the trigger runs as a user-managed service account.
+  logging: CLOUD_LOGGING_ONLY
 
 images:
   - ${_IMAGE}:$BUILD_ID
