@@ -1,0 +1,32 @@
+# Build the image, push it to Artifact Registry, and deploy it to Cloud Run.
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args: [build, -t, '${_IMAGE}:$BUILD_ID', .]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: [push, '${_IMAGE}:$BUILD_ID']
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_IMAGE}:$BUILD_ID
+      - --region=${_REGION}
+      - --port=8080
+      - --memory=256Mi
+      - --max-instances=3
+      - --allow-unauthenticated
+
+substitutions:
+  _REGION: me-west1
+  _SERVICE: serhan-aluminium
+  _IMAGE: me-west1-docker.pkg.dev/${PROJECT_ID}/serhan-aluminium/serhan-aluminium
+
+options:
+  dynamicSubstitutions: true
+
+images:
+  - ${_IMAGE}:$BUILD_ID
