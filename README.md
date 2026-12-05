@@ -50,6 +50,16 @@ global HTTPS load balancer with a Google-managed certificate in front of the
 service and prints the IP address for the domain's `A` records (`@` and `www`).
 It is safe to run again.
 
+DNS for the domain lives in Google Cloud DNS (zone `alumserhan-co-il`):
+
+```bash
+./dns.sh
+```
+
+It points `@` and `www` at the load balancer, copies the current mail records
+(MX, SPF, DMARC, DKIM, mail hosts) from the old name server, and prints the
+Google name servers to set at the domain's registrar.
+
 ## Things to fill in
 
 | File | What |
