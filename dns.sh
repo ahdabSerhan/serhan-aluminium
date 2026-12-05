@@ -34,8 +34,12 @@ ZONE_FILE="$(mktemp)"
   copy default._domainkey TXT
   copy google._domainkey TXT
   for host in mail webmail smtp imap pop; do
-    copy "$host" A
-    copy "$host" CNAME
+    # A name holds either a CNAME or an A record, never both.
+    if [[ -n "$(dig +short CNAME "$host.$DOMAIN" @"$OLD_NS")" ]]; then
+      copy "$host" CNAME
+    else
+      copy "$host" A
+    fi
   done
   copy autodiscover CNAME
 } > "$ZONE_FILE"
