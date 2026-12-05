@@ -36,6 +36,20 @@ It builds the Docker image with Cloud Build, pushes it to Artifact Registry and
 deploys it to Cloud Run (`serhan-aluminium`, region `me-west1`), then prints the
 site address. The site is public, like the Betak one.
 
+Every push to `main` also deploys automatically through the Cloud Build trigger
+`serhan-aluminium-deploy`.
+
+### Custom domain (alumserhan.co.il)
+
+```bash
+./domain.sh
+```
+
+Cloud Run domain mappings are not available in `me-west1`, so the script puts a
+global HTTPS load balancer with a Google-managed certificate in front of the
+service and prints the IP address for the domain's `A` records (`@` and `www`).
+It is safe to run again.
+
 ## Things to fill in
 
 | File | What |
