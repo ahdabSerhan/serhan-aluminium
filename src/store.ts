@@ -15,6 +15,7 @@ export interface WallState {
   photo: string | null;
   ratio: number;
   quad: Quad | null;
+  paper: Quad | null; // corners of an A4 sheet on the wall, when measuring from the photo
   approved: boolean; // the customer confirmed the opening and its size
   open: boolean; // shows the approved window open on the photo
   showDims: boolean; // dimension lines on the photo
@@ -97,7 +98,7 @@ export const useStore = create<State>((set) => ({
   lang: 'he',
   view: initialView(),
   stageMode: '3d',
-  wall: { photo: null, ratio: 1.5, quad: null, approved: false, open: false, showDims: true },
+  wall: { photo: null, ratio: 1.5, quad: null, paper: null, approved: false, open: false, showDims: true },
   config: DEFAULT_CONFIG,
   room: 'living',
   // Older saved designs may miss fields or use retired colours.

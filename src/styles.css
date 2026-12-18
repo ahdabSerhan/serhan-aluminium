@@ -479,3 +479,21 @@ html.lenis, html.lenis body { height: auto; }
 .magnet-block { display: block; }
 .magnet-block > * { width: 100%; }
 .magnet-center { align-self: center; }
+
+/* Measuring from the photo with an A4 sheet */
+.wall-measure { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.wall-measure p { margin: 0; font-size: 13px; color: var(--muted); }
+.wall-measure p.invalid { color: #9b2c2c; font-weight: 500; }
+.wall-measure .chip[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.measure-result { color: var(--ink) !important; }
+.quad-outline.paper polygon { fill: rgba(255, 255, 255, 0.18); stroke: var(--ink); stroke-dasharray: none; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)); }
+.quad-handle.paper::after { inset: 17px; background: var(--ink); border-color: #fff; }
+.paper-tag { position: absolute; transform: translate(-50%, -50%); padding: 2px 8px; font-size: 12px; font-weight: 600; color: #fff; background: var(--ink); border-radius: 999px; pointer-events: none; z-index: 2; }
+.wall-photo { background: #2a2a2a; }
+.wall-zoom { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.wall-zoom .quad-handle, .wall-zoom .paper-tag { transform: translate(-50%, -50%) scale(calc(1 / var(--zoom, 1))); }
+.wall-photo.locating { cursor: crosshair; }
+.wall-photo.locating::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: inherit; pointer-events: none; animation: locate-pulse 1.4s ease-in-out infinite; }
+@keyframes locate-pulse { 50% { border-color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .wall-zoom { transition: none; } .wall-photo.locating::after { animation: none; } }
+.wall-zoom .quad-outline polygon { stroke-width: calc(2 / var(--zoom, 1)); }

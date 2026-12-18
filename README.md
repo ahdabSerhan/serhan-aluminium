@@ -77,6 +77,19 @@ corner dots onto the opening, then types the opening's width and height (checked
 against the product's range). The chosen window is drawn in perspective in the
 opening and can be shown open or closed, viewed in 3D, or added to the proposal.
 
+### Measuring from the photo
+
+Instead of typing the size, the customer can tape an A4 sheet flat on the
+opening before taking the photo. In step 2 they tap the sheet; `findSheet.ts`
+grows the light region under the tap and takes its four corners, and the photo
+zooms in so the corners can be corrected by hand.
+
+`measureOpening` in `wallGeometry.ts` then works out the size. The opening is a
+rectangle, so its four corners undo the perspective; the sheet's known size
+(297 × 210 mm) gives the scale. The accuracy shown (±cm) is how far the result
+moves when any marked corner is off by 1.5 screen pixels. The final size is
+still checked on site before production.
+
 ## Klil series
 
 `src/config/options.ts` lists the Klil systems the designer offers (Bauhaus
