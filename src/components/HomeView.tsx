@@ -164,6 +164,7 @@ export function HomeView() {
           <a href={CONTACT.mapLink} target="_blank" rel="noreferrer">
             {t('address')}
           </a>
+          <span>{t('hours')}</span>
         </address>
       </section>
     </main>
