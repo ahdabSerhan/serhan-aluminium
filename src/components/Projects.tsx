@@ -5,6 +5,7 @@ import pool from '../assets/poolinstall.jpg';
 import tall from '../assets/tall.jpg';
 import office from '../assets/office.jpg';
 import garden from '../assets/garden.jpg';
+import { seriesPhoto } from '../config/gallery';
 import type { Config } from '../config/options';
 import { useStore } from '../store';
 import { useT, type Key } from '../i18n';
@@ -16,6 +17,12 @@ type Preset = Pick<Config, 'type'> & Partial<Config>;
 
 // Each photo opens the product page already set up like that installation.
 const PROJECTS: { src: string; name: Key; preset: Preset }[] = [
+  { src: seriesPhoto('2600', 0), name: 'p8', preset: { type: 'slidingDoor', series: '2600', width: 420, height: 380, panels: 2 } },
+  { src: seriesPhoto('2600', 1), name: 'p9', preset: { type: 'slidingDoor', series: '2600', width: 400, height: 400, panels: 2 } },
+  { src: seriesPhoto('2600', 3), name: 'p10', preset: { type: 'slidingDoor', series: '2600', width: 640, height: 290, panels: 3, colour: 'white' } },
+  { src: seriesPhoto('7600', 0), name: 'p11', preset: { type: 'slidingDoor', series: '7600', width: 300, height: 250, panels: 2 } },
+  { src: seriesPhoto('1600', 0), name: 'p12', preset: { type: 'slidingWindow', series: '1600', width: 240, height: 170, panels: 2, division: 'grid' } },
+  { src: seriesPhoto('5600', 4), name: 'p13', preset: { type: 'casement', series: '5600', width: 100, height: 170, panels: 1 } },
   { src: sys7600, name: 'p1', preset: { type: 'slidingDoor', series: '7600', width: 400, height: 240, panels: 3, division: 'bars' } },
   { src: slider, name: 'p2', preset: { type: 'slidingDoor', series: '7600', width: 280, height: 240, panels: 2 } },
   { src: grid, name: 'p3', preset: { type: 'slidingWindow', width: 200, height: 160, panels: 2, division: 'grid' } },

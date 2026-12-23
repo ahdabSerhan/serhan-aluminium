@@ -24,14 +24,14 @@ function CameraRig() {
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const fitWidth = (layout.W + 1.1) / 2 / (half * (size.width / size.height));
     const fitHeight = (layout.H + 1.0) / 2 / half;
-    const distance = Math.min(Math.max(fitWidth, fitHeight), 11);
+    const distance = Math.min(Math.max(fitWidth, fitHeight), 16);
     const centreY = layout.sill + layout.H / 2;
 
     const { azimuth, elevation } = motion;
     const y = centreY + Math.sin(elevation) * distance;
     camera.position.set(
       Math.sin(azimuth) * Math.cos(elevation) * distance,
-      THREE.MathUtils.clamp(y, 0.35, 2.9),
+      THREE.MathUtils.clamp(y, 0.35, Math.max(2.9, centreY + 1)),
       Math.max(Math.cos(azimuth) * Math.cos(elevation) * distance, 0.6),
     );
     camera.lookAt(lookAt.set(0, centreY, 0));

@@ -4,6 +4,7 @@ import { useStore } from '../store';
 import { useT, type Key } from '../i18n';
 import { Drawing } from './Drawing';
 import AnimatedContent from './reactbits/AnimatedContent/AnimatedContent';
+import { SeriesGallery } from './SeriesGallery';
 
 function Step({ index, title, children }: { index: string; title: string; children: ReactNode }) {
   return (
@@ -85,6 +86,7 @@ export function Configurator() {
           onPick={(series) => patch({ series })}
         />
         <p className="muted small-start">{t(`series_${config.series}` as Key)}</p>
+        <SeriesGallery series={config.series} />
         <Drawing cfg={config} unit={t('cm')} />
         <SizeControl label={t('width')} unit={t('cm')} value={config.width} range={limits.width} onChange={(width) => patch({ width })} />
         <SizeControl label={t('height')} unit={t('cm')} value={config.height} range={limits.height} onChange={(height) => patch({ height })} />

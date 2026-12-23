@@ -9,7 +9,7 @@ import heroTall2 from '../assets/hero-m2.jpg';
 import heroTall3 from '../assets/hero-m3.jpg';
 import { useStore } from '../store';
 import { useT, type Key } from '../i18n';
-import { whatsappLink } from '../config/business';
+import { CONTACT, whatsappLink } from '../config/business';
 import { showProposal } from '../navigation';
 import { Projects } from './Projects';
 import AnimatedContent from './reactbits/AnimatedContent/AnimatedContent';
@@ -156,6 +156,15 @@ export function HomeView() {
             {t('send')}
           </a>
         </Magnet>
+        <address className="contact-details">
+          <a href={CONTACT.tel}>
+            <bdi dir="ltr">{CONTACT.phone}</bdi>
+          </a>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a href={CONTACT.mapLink} target="_blank" rel="noreferrer">
+            {t('address')}
+          </a>
+        </address>
       </section>
     </main>
   );

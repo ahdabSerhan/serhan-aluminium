@@ -1,7 +1,7 @@
 export type OpeningType = 'slidingDoor' | 'slidingWindow' | 'casement' | 'fixed';
 export type GlassId = 'clear' | 'grey' | 'bronze' | 'frosted';
 export type DivisionId = 'none' | 'bars' | 'grid';
-export type SeriesId = '7600' | '7400' | '5600';
+export type SeriesId = '7600' | '7400' | '5600' | '2600' | '1600';
 
 export interface Config {
   type: OpeningType;
@@ -41,6 +41,7 @@ export interface SeriesSpec {
   frameFace: number; // visible outer frame width, metres
   sashFace: number; // visible sash width, metres
   sashMax: Partial<Record<OpeningType, { width: number; height: number }>>; // cm, per sash
+  size?: { width: Range; height: Range }; // cm, overall; replaces the product's range for very large systems
 }
 
 // Klil systems sold by the workshop. Sash limits are Klil's published recommendations;
@@ -70,6 +71,26 @@ export const SERIES: SeriesSpec[] = [
     sashFace: 0.045,
     sashMax: { casement: { width: 130, height: 170 } },
   },
+  // Lift-and-slide for very large openings: Klil publishes sashes up to 369 × 430 cm and 400 kg.
+  // Kept last so older proposal links, which store the series by position, still open correctly.
+  {
+    id: '2600',
+    name: 'Bauhaus 2600',
+    types: ['slidingDoor'],
+    frameFace: 0.06,
+    sashFace: 0.05,
+    sashMax: { slidingDoor: { width: 369, height: 430 } },
+    size: { width: [200, 1100], height: [193, 430] },
+  },
+  // Minimal sliding window: sash hidden in a 55 mm frame, 18 mm interlock; Klil allows 120 × 140 or 80 × 180 per sash.
+  {
+    id: '1600',
+    name: 'Bauhaus 1600',
+    types: ['slidingWindow'],
+    frameFace: 0.055,
+    sashFace: 0.018,
+    sashMax: { slidingWindow: { width: 120, height: 180 } },
+  },
 ];
 
 export const seriesSpec = (id: SeriesId): SeriesSpec => SERIES.find((s) => s.id === id) ?? SERIES[0];
@@ -77,12 +98,13 @@ export const seriesFor = (type: OpeningType) => SERIES.filter((s) => s.types.inc
 
 // Size range for this design: the product's range, capped by the series' sash limits.
 export function sizeLimits(cfg: Pick<Config, 'type' | 'series' | 'panels'>): { width: Range; height: Range } {
-  const spec = typeSpec(cfg.type);
-  const sash = seriesSpec(cfg.series).sashMax[cfg.type];
-  if (!sash) return { width: spec.width, height: spec.height };
+  const series = seriesSpec(cfg.series);
+  const range = series.size ?? typeSpec(cfg.type);
+  const sash = series.sashMax[cfg.type];
+  if (!sash) return { width: range.width, height: range.height };
   return {
-    width: [spec.width[0], Math.min(spec.width[1], sash.width * cfg.panels)],
-    height: [spec.height[0], Math.min(spec.height[1], sash.height)],
+    width: [range.width[0], Math.min(range.width[1], sash.width * cfg.panels)],
+    height: [range.height[0], Math.min(range.height[1], sash.height)],
   };
 }
 

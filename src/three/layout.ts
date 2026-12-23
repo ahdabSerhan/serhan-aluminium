@@ -1,6 +1,11 @@
 import { seriesSpec, type Config } from '../config/options';
 
 export const WALL_HEIGHT = 3.1;
+
+// Room height for this opening: very tall lift-and-slide doors raise the ceiling to keep a lintel above them.
+export function roomHeight(layout: { sill: number; H: number }) {
+  return Math.max(WALL_HEIGHT, layout.sill + layout.H + 0.4);
+}
 const TRACK_GAP = 0.034;
 const SWING = 1.35; // max casement angle, radians
 
